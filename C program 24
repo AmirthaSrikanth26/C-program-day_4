@@ -1,0 +1,57 @@
+#include <stdio.h>
+int main()
+{
+    int a[10][10], n, m, i, j;
+    int total, topper = 0, max = -1;
+    int subjectTotal[10] = {0};
+    float avg;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &m);
+
+    printf("Enter student marks:\n");
+
+    for(i = 0; i < n; i++)
+        for(j = 0; j < m; j++)
+            scanf("%d", &a[i][j]);
+
+    for(i = 0; i < n; i++)
+    {
+        total = 0;
+
+        for(j = 0; j < m; j++)
+        {
+            total += a[i][j];
+            subjectTotal[j] += a[i][j];
+        }
+
+        avg = (float)total / m;
+
+        printf("Student %d Total = %d\n", i + 1, total);
+        printf("Student %d Average = %.2f\n", i + 1, avg);
+
+        if(total > max)
+        {
+            max = total;
+            topper = i + 1;
+        }
+    }
+
+    printf("\nSubject Analysis:\n");
+
+    for(j = 0; j < m; j++)
+    {
+        printf("Subject %d Total = %d\n",
+               j + 1, subjectTotal[j]);
+
+        printf("Subject %d Average = %.2f\n",
+               j + 1, (float)subjectTotal[j] / n);
+    }
+
+    printf("\nTopper = Student %d\n", topper);
+
+    return 0;
+}
